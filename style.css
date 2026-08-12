@@ -1,0 +1,1403 @@
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary-blue: #0096ff;
+    --primary-green: #25d366;
+    /* Standard vibrant WhatsApp green */
+    --deep-blue: #0c4a6e;
+    /* Professional deep royal blue for directions */
+    --light-blue: #e6f4fe;
+    --dark-text: #2c3e50;
+    --soft-white: #f9fbfd;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--soft-white);
+    color: var(--dark-text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.02em;
+}
+
+/* --- Navbar Menu System with Click Control --- */
+nav {
+    background: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 24px rgba(0, 150, 255, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.clinic-logo-img {
+    max-height: 55px;
+    width: auto;
+    object-fit: contain;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.logo-clinic-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f3460;
+    letter-spacing: -0.01em;
+}
+
+.logo-clinic-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #45a05e;
+    letter-spacing: 0.0em;
+    text-transform: uppercase;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark-text);
+    font-family: 'DM Sans', 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition: all 0.4s ease;
+}
+
+.nav-menu-btn {
+    text-decoration: none;
+    color: var(--dark-text);
+    font-family: 'DM Sans', 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 14px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 2px 2px 5px rgba(5, 72, 121, 0.8),
+        -2px -2px 5px rgba(43, 81, 187, 0.5);
+    letter-spacing: 0.02em;
+    transition: all 0.4s ease;
+}
+
+.nav-menu-btn:hover {
+    background: var(--primary-blue);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 150, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 220px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 5;
+    margin-top: 10px;
+}
+
+.dropdown-content a {
+    color: var(--dark-text);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.95rem;
+}
+
+.dropdown-content a:hover {
+    background-color: var(--light-blue);
+    color: var(--primary-blue);
+}
+
+/* Class added dynamically via JS to view dropdown */
+.dropdown-content.show-dropdown {
+    display: block;
+}
+
+.hamburger {
+    display: none;
+    font-size: 1.8rem;
+    color: var(--dark-text);
+    cursor: pointer;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn-call-nav {
+    background: #101b94;
+    color: #f6f7fa;
+    padding: 12px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: 'DM Sans', 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    border: 2px solid #0c1287;
+}
+
+.btn-book-nav-whatsapp {
+    background: var(--primary-green);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: 'DM Sans', 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* --- Hero Section & Custom Typography --- */
+/* --- Background Pattern --- */
+.hero {
+    width: 100%;
+    padding: 80px 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background: linear-gradient(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.30)),
+        url('image/background.jpeg') no-repeat center center;
+    background-size: cover;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 780px;
+    background: rgba(255, 255, 255, 0.4);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(5px);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    border-radius: 28px;
+    padding: 45px 40px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+}
+
+.hero-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.01rem;
+    color: #020d1b;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    text-align: center;
+}
+
+/* Badge stylings for "Over 1000+ Happy Smiles" */
+.happy-smiles-badge {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.1rem;
+    color: #333;
+    font-weight: 500;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.01em;
+    text-align: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.happy-smiles-badge .kids-font {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #0d9488;
+    font-size: 1.9rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.hero-graphic {
+    flex: 1;
+    max-width: 45%;
+    display: flex;
+    justify-content: center;
+}
+
+/* --- Mobile Responsive Layout (Max Width: 768px) --- */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        padding: 40px 20px;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .hero-content,
+    .hero-graphic {
+        max-width: 100%;
+    }
+
+    .hero-content {
+        padding: 28px 20px;
+        border-radius: 20px;
+    }
+
+    .hero-title {
+        font-size: 2.2rem;
+        line-height: 1.15;
+        margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+        max-width: 100%;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        text-align: center;
+        margin-top: 8px;
+    }
+
+    .hero-btn-group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .cta-btn-whatsapp,
+    .cta-btn.btn-deep-blue {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .happy-smiles-badge {
+        max-width: 100%;
+        justify-content: center;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+
+    .hero-features-list {
+        justify-content: center;
+        gap: 10px;
+    }
+}
+
+/* Brand Typography Layout Headers */
+.brand-header-block {
+    margin-bottom: 15px;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 3.5rem;
+    color: #0f3460;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    white-space: nowrap;
+}
+
+.hero-brand-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.6rem;
+    color: #45a05e;
+    font-weight: 500;
+    margin-top: 8px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.hero-btn-group {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 35px;
+    justify-content: center;
+}
+
+/* Base properties for action buttons */
+.cta-btn,
+.cta-btn-whatsapp,
+.cta-btn.btn-deep-blue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: 'DM Sans', 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: all 0.3s ease;
+    text-align: center;
+    min-width: 180px;
+}
+
+.cta-btn-whatsapp {
+    background: var(--primary-green);
+    color: white;
+}
+
+.cta-btn.btn-deep-blue {
+    background: #fa1d3a;
+    color: white;
+}
+
+.cta-btn-whatsapp:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(37, 211, 102, 0.25);
+}
+
+.cta-btn.btn-deep-blue:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(12, 74, 110, 0.25);
+}
+
+/* Features Triple Grid Base */
+.hero-features-list {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.feature-tag-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    padding: 10px 18px;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    border: 1px solid #e2e8f0;
+}
+
+.feature-tag-item i {
+    color: #185179;
+    font-size: 1.2rem;
+}
+
+.feature-tag-item span {
+    font-family: 'DM Sans', 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--dark-text);
+    letter-spacing: 0.02em;
+}
+
+.hero-graphic {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.main-clinic-photo-holder {
+    width: 100%;
+    max-width: 520px;
+    height: 100%;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 150, 255, 0.1);
+    border: 8px solid white;
+}
+
+.hero-main-img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
+/* --- Counter Section --- */
+.counter-section {
+    background: var(--light-blue);
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.counter-container {
+    display: flex;
+    justify-content: space-around;
+    max-width: 1100px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.counter-box {
+  flex: 1;
+  min-width: 200px;
+  padding: 20px 15px;
+  transition: transform 0.3s ease;
+}
+
+.counter-box:hover {
+  transform: translateY(-5px);
+}
+
+.counter-box:hover i {
+  transform: scale(1.1); 
+}
+
+.counter-box i {
+  font-size: 1.6rem;
+  color: #25c430;
+  background-color: #ffffff;
+  width: 65px;
+  height: 65px;
+  border-radius: 60%; 
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.counter-box h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.2rem;
+  color: var(--dark-text);
+  margin-bottom: 5px;
+}
+
+.counter-box p {
+  font-family: 'DM Sans', 'Inter', sans-serif;
+  font-weight: 600; 
+  font-size: 1.1rem;
+  color: #000206;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+/* --- Services section --- */
+.services-section {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+    text-align: center;
+    color: var(--dark-text);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+    font-family: 'Inter', sans-serif;
+    color: #64748b;
+    font-size: 1.05rem;
+    margin-bottom: 40px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.service-card {
+    background: white;
+    padding: 40px 20px;
+    border-radius: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.02);
+    border: 1px solid #f1f5f9;
+}
+
+.service-card i {
+    font-size: 3rem;
+    color: #185179;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--dark-text);
+  margin-top: 15px;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.service-card p {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.all-services-dropdown {
+    max-width: 1100px;
+    margin: 40px auto 0;
+}
+
+.service-icon {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    background-color: #ffffff;
+    border-radius: 10%;
+    padding: 10px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+@media (max-width: 768px) {
+    .services-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .service-card {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+
+.dropdown-trigger-btn {
+    background: white;
+    border: 2px solid #185179;
+    color: #185179;
+    padding: 14px 30px;
+    font-family: 'DM Sans', 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dropdown-trigger-btn:hover {
+    background: #185179;
+    color: white;
+}
+
+.dropdown-target-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+    text-align: left;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-in-out;
+}
+
+/* Fix: Combined class without spaces so JavaScript can toggle correctly */
+.dropdown-target-grid.show-dropdown {
+    max-height: 1500px;
+    padding: 20px 0;
+}
+
+.sub-service-item {
+    background: #f1f5f9;
+    padding: 20px;
+    border-radius: 16px;
+    border-left: 4px solid #185f79;
+    font-size: 0.90rem;
+    font-weight: 350;
+}
+
+.sub-service-item h4 {
+    color: var(--dark-text);
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+/* --- Specialist Showcase Section Layout --- */
+.doctors-section {
+    padding: 80px 20px 40px;
+    background-color: white;
+    text-align: center;
+}
+
+.specialist-showcase {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    max-width: 1000px;
+    margin: 40px auto 0;
+    text-align: left;
+    background: var(--soft-white);
+    border: 1px solid #e2e8f0;
+    border-radius: 28px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.specialist-showcase:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(0, 150, 255, 0.1);
+}
+
+.specialist-photo-side {
+    flex-shrink: 0;
+}
+
+.specialist-img-holder {
+    width: 220px;
+    height: 220px;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 4px solid #35a164;
+    box-shadow: 0 8px 24px rgba(53, 161, 100, 0.15);
+}
+
+.specialist-img-holder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.specialist-info-side {
+    flex: 1;
+}
+
+.specialist-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.6rem;
+    color: var(--dark-text);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: -0.01em;
+    flex-wrap: wrap;
+}
+
+.specialist-title {
+    font-family: 'Inter', sans-serif;
+    color: #0f3460;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+}
+
+.specialist-desc {
+    font-family: 'Inter', sans-serif;
+    color: #64748b;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.specialist-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.specialist-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary-green);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: 'DM Sans', 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: all 0.3s ease;
+}
+
+.specialist-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(37, 211, 102, 0.25);
+}
+
+.degree-tag {
+    background: var(--light-blue);
+    color: var(--primary-blue);
+    font-size: 0.8rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.doc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f0fdf4;
+    color: #16a34a;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-family: 'DM Sans', 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+@media (max-width: 768px) {
+    .specialist-showcase {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+        gap: 25px;
+    }
+
+    .specialist-name {
+        justify-content: center;
+        font-size: 1.35rem;
+    }
+
+    .specialist-title {
+        text-align: center;
+    }
+
+    .specialist-desc {
+        text-align: center;
+    }
+
+    .specialist-highlights {
+        justify-content: center;
+    }
+
+    .specialist-img-holder {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+/* CLINIC INFRASTRUCTURE - FINAL GRID LAYOUT */
+.infra-gallery-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 0 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.main-premium-pic-container {
+    position: relative;
+    width: 100%;
+}
+
+.main-premium-pic {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 20px;
+    display: block;
+}
+
+
+.sub-grid-pics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.sub-premium-pic {
+    width: 100%;
+    height: 215px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+@media (max-width: 768px) {
+
+    /* 1. Make the outer container a single column layout on mobile */
+    .infra-gallery-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding: 0 15px;
+    }
+
+    /* 2. Make the big image container take full width automatically */
+    .main-premium-pic-container {
+        width: 100%;
+    }
+
+    /* 3. Reduce big image height slightly so it fits beautifully on mobile screens */
+    .main-premium-pic {
+        height: 300px;
+    }
+
+    /* 4. Keep the 4 small images in a neat 2x2 grid below the big image */
+    .sub-grid-pics {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    /* 5. Adjust small images height for perfect mobile proportions */
+    .sub-premium-pic {
+        height: 150px;
+    }
+}
+
+/* --- Patient Infinite Loop Scroller --- */
+.feeds-section {
+    padding: 80px 20px;
+    background: var(--soft-white);
+    text-align: center;
+}
+
+.sub-section-title {
+    font-size: 1.5rem;
+    margin: 35px 0 15px;
+    color: var(--dark-text);
+    text-align: left;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.marquee-scroller-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: inset 5px 0 10px rgba(0, 0, 0, 0.01);
+}
+
+.marquee-track-horizontal {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    animation: infiniteScrollLoop 20s linear infinite;
+}
+
+.marquee-track-horizontal img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.reel-box-item {
+    position: relative;
+    width: 240px;
+    height: 420px;
+    background: #000;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.reel-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.reel-box-item i {
+    position: absolute;
+    font-size: 2.5rem;
+    color: rgba(255, 255, 255, 0.7);
+    pointer-events: none;
+    z-index: 2;
+}
+
+@media (max-width: 768px) {
+    .reel-box-item {
+        width: 150px;
+        height: 260px;
+    }
+
+    .reel-box-item i {
+        font-size: 1.8rem;
+    }
+}
+
+@keyframes infiniteScrollLoop {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Google Review Section Styles */
+.review-section {
+    padding: 60px 5%;
+    background: #ffffff;
+    text-align: center;
+    scroll-margin-top: 200px;
+}
+
+.rating-badge {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fbbf24;
+    margin-bottom: 20px;
+}
+
+.review-slider {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.review-track {
+    display: flex;
+    gap: 20px;
+    animation: scrollTrackSeamless 25s linear infinite;
+}
+
+.review-card {
+    min-width: 280px;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+.review-card p {
+    font-family: 'Inter', sans-serif;
+    font-style: italic;
+    color: #475569;
+    margin-bottom: 10px;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+.review-card strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #1e293b;
+    font-family: 'DM Sans', 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.stars {
+    color: #fbbf24;
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+@media (max-width: 768px) {
+    .review-card {
+        min-width: 250px;
+    }
+}
+
+@keyframes scrollTrackSeamless {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* --- FAQ Accordion --- */
+.faq-section {
+    padding: 80px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: white;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 20px;
+    text-align: left;
+    font-family: 'DM Sans', 'Inter', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    color: var(--dark-text);
+}
+
+.faq-answer {
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    color: #64748b;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* --- Footer Symmetrical Align Layout --- */
+footer {
+    background: var(--dark-text);
+    color: white;
+    padding: 60px 40px 30px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    margin-bottom: -50px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.footer-col-box {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.footer-col-box h3,
+.footer-col-box h4,
+.footer-col-box .footer-heading {
+    color: #ffd700;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.01em;
+}
+
+.footer-col-box p,
+.footer-col-box span {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    font-family: 'Inter', sans-serif;
+    color: #f0f4f8;
+    font-weight: 400;
+}
+
+.footer-social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.footer-social-icons a {
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    transition: 0.3s;
+}
+
+.footer-social-icons a:hover {
+    background: var(--primary-blue);
+}
+
+.days-highlight {
+    color: #4ade80;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.footer-direction-btn {
+    display: inline-block;
+    width: fit-content;
+    background: var(--primary-blue);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+.footer-bottom-credits {
+    text-align: center;
+}
+
+/* Footer Horizontal Line Divider */
+.footer-divider {
+    margin: 30px 0;
+    border: 0;
+    border-top: 1px solid #475569;
+}
+
+/* Light color and small size for copyright text */
+.copyright-text {
+    color: rgba(255, 255, 255, 0.55) !important;
+    font-size: 0.88rem !important;
+    margin-bottom: 5px;
+}
+
+/* Styling for developer text */
+.developer-text {
+    font-size: 0.95rem;
+    margin-top: 5px;
+}
+
+/* developer link */
+.developer-link {
+    color: #ffd700;
+    text-decoration: none;
+}
+
+.developer-link:hover {
+    color: var(--primary-green);
+    text-decoration: underline;
+}
+
+/* Responsive adjustment for Mobile view */
+@media (max-width: 768px) {
+    .copyright-text {
+        font-size: 0.8rem !important;
+    }
+
+    .developer-text {
+        font-size: 0.88rem;
+    }
+}
+
+/* --- Floating Bar for Mobile Devices --- */
+.mobile-floating-actions {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
+    z-index: 2000;
+    grid-template-columns: 1fr 1fr;
+}
+
+.float-btn {
+    padding: 16px;
+    text-align: center;
+    text-decoration: none;
+    font-family: 'DM Sans', 'Inter', sans-serif;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+}
+
+.float-btn.whatsapp {
+    background: #25d366;
+    color: white;
+}
+
+.float-btn.call {
+    background: var(--primary-blue);
+    color: white;
+}
+
+/* --- Responsive Layout Breakpoint Setup (768px Mobile First optimized) --- */
+@media (max-width: 768px) {
+    .nav-buttons {
+        display: none;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .logo-clinic-name {
+        font-size: 0.9rem;
+    }
+
+    .logo-clinic-tag {
+        font-size: 0.55rem;
+    }
+
+    /* Responsive Hamburger Slide Action styling */
+    nav {
+        padding: 15px 20px;
+        position: relative;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .nav-links.active-menu {
+        display: flex;
+    }
+
+    .dropdown-content {
+        position: static;
+        box-shadow: none;
+        padding-left: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+        gap: 30px;
+    }
+
+    .hero-title {
+        font-size: 2.6rem;
+    }
+
+    .hero-brand-tag {
+        font-size: 21px;
+        width: auto;
+        margin: auto;
+        line-height: 1.3;
+    }
+
+    .hero-btn-group {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .cta-btn-whatsapp,
+    .cta-btn.btn-deep-blue {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .infra-slide-layout {
+        flex-direction: column;
+    }
+
+    .infra-big-pic {
+        height: 260px;
+    }
+
+    .infra-small-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .grid-pic {
+        height: 130px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .mobile-floating-actions {
+        display: grid;
+    }
+
+    body {
+        padding-bottom: 60px;
+    }
+}
