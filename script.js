@@ -162,7 +162,100 @@ document.addEventListener("DOMContentLoaded", () => {
         setInterval(rotateClinicImages, 3500);
     }
 
-    // 7. Universal Image Fallback Handler (Prevents Broken Image Icons)
+    // 7. Reel Video Play/Pause Control (Autoplay on load, button only visible when paused)
+    const reelVideos = document.querySelectorAll('.reel-video');
+
+    const setReelState = (video) => {
+        const container = video.closest('.reel-box-item');
+        if (!container) return;
+        container.classList.toggle('is-paused', video.paused);
+        container.classList.toggle('is-playing', !video.paused);
+    };
+
+    const pauseAllReels = () => {
+        reelVideos.forEach(video => {
+            if (!video.paused) {
+                video.pause();
+            }
+            setReelState(video);
+        });
+    };
+
+    const playSelectedReel = async (selectedVideo) => {
+        if (!selectedVideo) return;
+
+        reelVideos.forEach(video => {
+            if (video !== selectedVideo && !video.paused) {
+                video.pause();
+                setReelState(video);
+            }
+        });
+
+        selectedVideo.muted = true;
+        try {
+            await selectedVideo.play();
+            setReelState(selectedVideo);
+        } catch (error) {
+            console.log('Reel play prevented until user interaction:', error);
+        }
+    };
+
+    reelVideos.forEach(video => {
+        video.muted = true;
+        video.loop = true;
+        video.autoplay = true;
+        setReelState(video);
+
+        video.addEventListener('play', () => setReelState(video));
+        video.addEventListener('pause', () => setReelState(video));
+
+        video.addEventListener('click', (event) => {
+            const isPaused = video.paused;
+            event.stopPropagation();
+
+            if (isPaused) {
+                playSelectedReel(video);
+            } else {
+                video.pause();
+                setReelState(video);
+            }
+        });
+    });
+
+    document.querySelectorAll('.reel-box-item').forEach(item => {
+        item.addEventListener('click', (event) => {
+            const video = item.querySelector('video');
+            if (!video) return;
+            const isPaused = video.paused;
+            event.stopPropagation();
+
+            if (isPaused) {
+                playSelectedReel(video);
+            } else {
+                video.pause();
+                setReelState(video);
+            }
+        });
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+        const clickedInsideReel = event.target.closest('.reel-box-item, .reel-video');
+        if (!clickedInsideReel) {
+            pauseAllReels();
+        }
+    }, true);
+
+    window.addEventListener('scroll', () => {
+        pauseAllReels();
+    }, { passive: true });
+
+    reelVideos.forEach(video => {
+        video.play().catch(() => {
+            setReelState(video);
+        });
+    });
+
+    // 8. Universal Image Fallback Handler (Prevents Broken Image Icons)
     document.querySelectorAll('img').forEach(img => {
         img.addEventListener('error', function () {
             if (!this.getAttribute('data-fallback-applied')) {

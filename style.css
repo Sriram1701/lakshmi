@@ -961,6 +961,7 @@ nav {
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    cursor: pointer;
 }
 
 .reel-video {
@@ -976,6 +977,17 @@ nav {
     color: rgba(255, 255, 255, 0.7);
     pointer-events: none;
     z-index: 2;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.reel-box-item.is-paused i,
+.reel-box-item.is-playing i {
+    opacity: 0;
+}
+
+.reel-box-item.is-paused i {
+    opacity: 1;
 }
 
 @media (max-width: 768px) {
@@ -1007,34 +1019,84 @@ nav {
     scroll-margin-top: 200px;
 }
 
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto 20px;
+    text-align: center;
+}
+
+.review-heading-block {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
 .rating-badge {
     font-size: 18px;
     font-weight: bold;
     color: #fbbf24;
-    margin-bottom: 20px;
+    margin-bottom: 0;
+    text-align: center;
+}
+
+.google-review-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #0f766e, #14b8a6);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(20, 184, 166, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+}
+
+.google-review-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(20, 184, 166, 0.3);
 }
 
 .review-slider {
     width: 100%;
-    max-width: 900px;
+    max-width: 1000px;
     margin: 0 auto;
     overflow: hidden;
+    display: flex;
+    justify-content: center;
 }
 
 .review-track {
     display: flex;
     gap: 20px;
+    justify-content: center;
+    align-items: stretch;
     animation: scrollTrackSeamless 25s linear infinite;
+    width: max-content;
 }
 
 .review-card {
     min-width: 280px;
+    width: 280px;
     padding: 25px;
     border-radius: 15px;
     border: 1px solid #e2e8f0;
     background: #ffffff;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
     text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .review-card p {
@@ -1062,6 +1124,16 @@ nav {
 }
 
 @media (max-width: 768px) {
+    .review-header {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .google-review-btn {
+        width: 100%;
+    }
+
     .review-card {
         min-width: 250px;
     }
