@@ -164,6 +164,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 7. Reel Video Play/Pause Control (Autoplay on load, button only visible when paused)
     const reelVideos = document.querySelectorAll('.reel-video');
+    const reelTrack = document.querySelector('.video-track');
+    let activeReelVideo = null;
 
     const setReelState = (video) => {
         const container = video.closest('.reel-box-item');
@@ -172,13 +174,42 @@ document.addEventListener("DOMContentLoaded", () => {
         container.classList.toggle('is-playing', !video.paused);
     };
 
+    const pauseReelAutoScroll = () => {
+        if (reelTrack) {
+            reelTrack.classList.add('is-paused');
+            reelTrack.style.animationPlayState = 'paused';
+        }
+    };
+
+    const resumeReelAutoScroll = () => {
+        if (reelTrack) {
+            reelTrack.classList.remove('is-paused');
+            reelTrack.style.animationPlayState = 'running';
+        }
+    };
+
     const pauseAllReels = () => {
         reelVideos.forEach(video => {
             if (!video.paused) {
                 video.pause();
             }
+            video.muted = true;
             setReelState(video);
         });
+        activeReelVideo = null;
+    };
+
+    const stopActiveReel = () => {
+        if (!activeReelVideo) {
+            resumeReelAutoScroll();
+            return;
+        }
+
+        activeReelVideo.pause();
+        activeReelVideo.muted = true;
+        setReelState(activeReelVideo);
+        activeReelVideo = null;
+        resumeReelAutoScroll();
     };
 
     const playSelectedReel = async (selectedVideo) => {
@@ -187,16 +218,22 @@ document.addEventListener("DOMContentLoaded", () => {
         reelVideos.forEach(video => {
             if (video !== selectedVideo && !video.paused) {
                 video.pause();
+                video.muted = true;
                 setReelState(video);
             }
         });
 
-        selectedVideo.muted = true;
+        activeReelVideo = selectedVideo;
+        selectedVideo.muted = false;
+        pauseReelAutoScroll();
+
         try {
             await selectedVideo.play();
             setReelState(selectedVideo);
         } catch (error) {
             console.log('Reel play prevented until user interaction:', error);
+            activeReelVideo = null;
+            resumeReelAutoScroll();
         }
     };
 
@@ -206,8 +243,17 @@ document.addEventListener("DOMContentLoaded", () => {
         video.autoplay = true;
         setReelState(video);
 
-        video.addEventListener('play', () => setReelState(video));
-        video.addEventListener('pause', () => setReelState(video));
+        video.addEventListener('play', () => {
+            setReelState(video);
+            pauseReelAutoScroll();
+        });
+
+        video.addEventListener('pause', () => {
+            setReelState(video);
+            if (!activeReelVideo) {
+                resumeReelAutoScroll();
+            }
+        });
 
         video.addEventListener('click', (event) => {
             const isPaused = video.paused;
@@ -216,8 +262,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (isPaused) {
                 playSelectedReel(video);
             } else {
-                video.pause();
-                setReelState(video);
+                stopActiveReel();
             }
         });
     });
@@ -232,21 +277,20 @@ document.addEventListener("DOMContentLoaded", () => {
             if (isPaused) {
                 playSelectedReel(video);
             } else {
-                video.pause();
-                setReelState(video);
+                stopActiveReel();
             }
         });
     });
 
     document.addEventListener('pointerdown', (event) => {
         const clickedInsideReel = event.target.closest('.reel-box-item, .reel-video');
-        if (!clickedInsideReel) {
-            pauseAllReels();
+        if (!clickedInsideReel && activeReelVideo) {
+            stopActiveReel();
         }
     }, true);
 
     window.addEventListener('scroll', () => {
-        pauseAllReels();
+        stopActiveReel();
     }, { passive: true });
 
     reelVideos.forEach(video => {
