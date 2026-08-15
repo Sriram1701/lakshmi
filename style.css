@@ -174,7 +174,7 @@ nav {
 }
 
 .btn-call-nav {
-    background: #101b94;
+    background: var(--deep-blue);
     color: #f6f7fa;
     padding: 12px 24px;
     border-radius: 50px;
@@ -183,7 +183,7 @@ nav {
     font-weight: 600;
     font-size: 0.95rem;
     letter-spacing: 0.02em;
-    border: 2px solid #0c1287;
+    border: none;
 }
 
 .btn-book-nav-whatsapp {
@@ -199,6 +199,39 @@ nav {
     display: flex;
     align-items: center;
     gap: 8px;
+}
+
+/* --- Global Slogan Banner --- */
+.global-slogan-banner {
+    background-color: #0d264f;
+    padding: 20px 20px;
+    text-align: center;
+    color: white;
+}
+
+.global-slogan-banner .main-slogan {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+}
+
+.global-slogan-banner .sub-slogan {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.15rem;
+    color: #38bdf8;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.global-slogan-banner .sub-slogan i {
+    color: #22c55e;
+    font-size: 1.25rem;
 }
 
 /* --- Hero Section & Custom Typography --- */
@@ -467,8 +500,8 @@ nav {
 
 /* --- Counter Section --- */
 .counter-section {
-    background: var(--light-blue);
-    padding: 50px 20px;
+    background: var(--primary-blue);
+    padding: 20px 20px;
     text-align: center;
 }
 
@@ -484,7 +517,7 @@ nav {
 .counter-box {
   flex: 1;
   min-width: 200px;
-  padding: 20px 15px;
+  padding: 5px 15px;
   transition: transform 0.3s ease;
 }
 
@@ -514,7 +547,7 @@ nav {
 .counter-box h2 {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 2.2rem;
-  color: var(--dark-text);
+  color: var(--light-blue);
   margin-bottom: 5px;
 }
 
@@ -522,7 +555,7 @@ nav {
   font-family: 'DM Sans', 'Inter', sans-serif;
   font-weight: 600; 
   font-size: 1.1rem;
-  color: #000206;
+  color: #f9fafd;
   letter-spacing: 0.02em;
   margin: 0;
 }
@@ -1280,13 +1313,18 @@ footer {
 .footer-direction-btn {
     display: inline-block;
     width: fit-content;
-    background: #0096ff;
+    background: #28a745;
     color: white;
     padding: 12px 24px;
     border-radius: 50px;
     text-decoration: none;
     font-weight: 700;
     margin-top: 15px;
+    transition: background 0.3s ease;
+}
+
+.footer-direction-btn:hover {
+    background: #218838;
 }
 
 .footer-bottom-credits {
@@ -1360,16 +1398,6 @@ footer {
     gap: 10px;
     font-size: 1rem;
     letter-spacing: 0.02em;
-}
-
-.float-btn.whatsapp {
-    background: #25d366;
-    color: white;
-}
-
-.float-btn.call {
-    background: var(--primary-blue);
-    color: white;
 }
 
 /* --- Responsive Layout Breakpoint Setup (768px Mobile First optimized) --- */
@@ -1472,9 +1500,6 @@ footer {
         gap: 30px;
     }
 
-    .mobile-floating-actions {
-        display: grid;
-    }
 
     body {
         padding-bottom: 60px;
